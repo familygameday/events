@@ -1,95 +1,101 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family Events</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#24566b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Family Events">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<style>
-*{box-sizing:border-box}body{font:17px/1.45 system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1b2430}main{max-width:600px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:25px;margin:0}h2{font-size:18px;margin:28px 0 8px}h3{font-size:16px;margin:26px 0 8px;color:#33506f}.gr{border-bottom:2px solid #c9d3de;padding-bottom:6px;margin-top:30px}.gr .s{font-weight:400;margin-left:10px}.gr+h3{margin-top:14px}.none{margin:10px 0 0}.lt{margin-top:30px}.lt summary{font-weight:700;font-size:18px}
-button,input,select{font:inherit;color:inherit;border:1px solid #9aa7b5;border-radius:9px;background:#fff;padding:11px 14px}button{cursor:pointer}input,select{width:100%}
-label{display:block;font-weight:600;margin:16px 0 6px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-button[aria-pressed=true],.go{background:#1d4e80;border-color:#1d4e80;color:#fff}.go{width:100%;margin-top:20px;font-weight:600}button:disabled{opacity:.5}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6ea4da;outline-offset:1px}
-.g,.i{background:#fff;border:1px solid #d9dfe6;border-radius:11px;padding:12px 14px;margin-bottom:8px}.g{display:grid;grid-template-columns:86px 1fr;gap:4px 12px}.g time{font-weight:600}.g div{min-width:0}
-.i{display:flex;justify-content:space-between;align-items:center;gap:12px}.i button{font-size:15px;padding:8px 12px;flex:none}.k{font-weight:700}.s{color:#566373;font-size:15px;overflow-wrap:anywhere}.p{background:none}.x .t{text-decoration:line-through}
-.tm{display:flex;gap:8px}.tm>div{flex:1;min-width:0}.ck{display:flex;align-items:center;gap:10px;font-weight:400}.ck input{width:22px;height:22px;margin:0;accent-color:#2a6f83}.bs{display:flex;gap:6px;flex:none}.g time .s{font-weight:400}details ol{margin:2px 0 14px;padding-left:22px}details li{margin:4px 0}details p{margin:8px 0 2px}.bad{color:#a32014;font-weight:600}a{color:#1d4e80}#msg{margin:12px 0;min-height:1px}details{margin-top:10px}summary{cursor:pointer;color:#1d4e80}[hidden]{display:none!important}
-/* Colors */
-html{overflow-x:clip}body{background:#f5f8f8;color:#1a3038}.top{background:linear-gradient(120deg,#24566b,#327a8a 60%,#3f877b);color:#fff;margin:-18px calc(50% - 50vw) 0;padding:16px calc(50vw - 50%);min-height:80px}.top button{background:rgba(0,0,0,.14);border-color:rgba(255,255,255,.5);color:#fff;font-weight:600}
-button,input,select{border-color:#a9bfc5}button[aria-pressed=true],.go{background:#2a6f83;border-color:#2a6f83;color:#fff}h3,a,summary{color:#27687b}.gr{border-color:#d3e0e3}.s{color:#526870}
-.g{border-color:#dfe8ea;padding-left:19px;position:relative;overflow:hidden}.g::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#c5d3d6)}.i{border-color:#dfe8ea}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}[aria-pressed=true] .dot{box-shadow:0 0 0 2px #fff}
-</style></head><body><main>
-<div class="top"><h1 id="ttl">Family Events</h1><button id="tab" hidden>+ Add</button></div><div id="msg" role="status"></div>
-<form id="gate" hidden><label for="code">Family passcode</label><input id="code" autocomplete="off" autocapitalize="none"><button class="go">Open</button></form>
-<section id="view" hidden><div class="row" id="kinds"></div><div class="row" id="fams"></div><label for="who" hidden>Kid</label><select id="who" aria-label="Show one kid" style="margin-top:10px"></select><div id="list"></div></section>
-<section id="add" hidden>
-<div id="ed" class="i" hidden><b id="et"></b><button id="cx">Cancel</button></div>
-<label for="kid">Who is it for?</label><select id="kid"></select>
-<div id="nk" hidden><label for="kn">First name</label><input id="kn" placeholder="Several? Put commas between them" autocomplete="off"><label for="kf">Family</label><input id="kf" list="fl" placeholder="Last name" autocomplete="off"><datalist id="fl"></datalist><button class="go" id="ks">Save</button></div>
-<div class="row" id="mr"><button id="mt" aria-pressed="true">Team schedule</button><button id="mo" aria-pressed="false">One event</button></div>
-<div id="ft"><div id="lk"><label for="link">Calendar link from the team app</label><input id="link" placeholder="Paste it here" autocomplete="off">
-<details><summary>Where do I find the link?</summary><div class="s"><p>These steps are for your phone. Once the link is copied, come back here and paste it in the box above.</p><p><b>SportsEngine</b></p><ol><li>Open the team, then tap <b>Schedule</b></li><li>Tap <b>Subscribe</b></li><li>Tap <b>Other Calendar</b>. That copies the link.</li></ol><p><b>GameChanger</b></p><ol><li>Open the team, then tap the <b>gear</b></li><li>Tap <b>Schedule Sync</b></li><li>Tap <b>Sync Schedule to Your Calendar</b>. This won&rsquo;t add anything to your calendar yet, it just opens the next screen.</li><li>Tap <b>Copy Calendar Link</b></li></ol><p><b>TeamSnap ONE</b></p><ol><li>Open the team, then tap <b>Schedule</b></li><li>Tap <b>Calendar Sync</b>, then <b>Sync other calendar</b></li><li>Open the email it sends you</li><li>Press and hold the link for this team, then copy it</li></ol><p><b>TeamSnap</b></p><p>The link is only on their website, not in the app.</p><ol><li>On the TeamSnap website, open the team, then <b>Schedule</b></li><li>Choose <b>Settings</b>, then <b>Sync Calendar / Export</b></li><li>Copy the link. If you&rsquo;re adding the team on your phone, text or email the link to yourself first.</li></ol><p><b>Another app</b></p><p>Look for Subscribe, Sync or iCal.</p></div></details></div>
-<label for="sport">Sport</label><select id="sport"><option value="">Pick a sport</option><option>Baseball<option>Basketball<option>Cheer<option>Dance<option>Football<option>Golf<option>Gymnastics<option>Hockey<option>Lacrosse<option>Soccer<option>Softball<option>Swimming<option>Tennis<option>Track<option>Volleyball<option>Wrestling<option>Other</select><input id="so" placeholder="Which sport or activity?" aria-label="Which sport or activity?" autocomplete="off" hidden style="margin-top:8px">
-<button class="go" id="pv">Preview</button><div id="prev"></div><button class="go" id="at" hidden>Add this schedule</button></div>
-<div id="fo" hidden><label for="what">What is it?</label><input id="what" placeholder="Piano recital, school concert..." autocomplete="off"><label for="date">Date</label><input id="date" type="date"><label class="ck"><input type="checkbox" id="ad"> All day</label><div id="tw" class="tm"><div><label for="ts">Start time</label><input id="ts" type="time"></div><div><label for="te">End time <span class="s">(optional)</span></label><input id="te" type="time"></div></div><label for="where">Location</label><input id="where" placeholder="Name or address" autocomplete="off"><button class="go" id="ao">Add event</button></div>
-<h2>Already added</h2><div id="have"></div></section>
-</main><script>
-var API='https://script.google.com/macros/s/AKfycbxG_OhOw0UevhcvUAQtQn1t6BCgCEvY_A8Fo2K9sh065coC0KE8o96OUVsktxU0wk4zgw/exec';
-var $=function(i){return document.getElementById(i)},P={kids:[],games:[],teams:[],ones:[]},code='',fam='',show=[1,0,1],WORD=['game','practice','event'],adding=false,later=null,ed=null,Z='America/Chicago',at=0;
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-function say(t,bad){$('msg').textContent=t||'';$('msg').className=bad?'bad':''}
-function store(v){try{if(v===undefined)return localStorage.getItem('fg')||'';localStorage.setItem('fg',v)}catch(e){return''}}
-function call(fn,args,ok,wait,no){var B=document.querySelectorAll('button');B.forEach(function(b){b.disabled=true});say(wait);function on(){document.querySelectorAll('button').forEach(function(b){b.disabled=false})}
-function bad(m){on();say(m,true);if(no)no()}
-fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:[code].concat(args)})}).then(function(r){return r.json()}).then(function(r){if(r.error)return bad(r.error);on();say('');ok(r.value)},function(){bad('Could not connect. Check your internet and try again.')})}
-function fmt(ms,o){o.timeZone=Z;return new Intl.DateTimeFormat('en-US',o).format(new Date(ms))}
-function day(ms){return fmt(ms,{weekday:'long',month:'long',day:'numeric'})}
-function kid(id){return P.kids.find(function(k){return k.id===id})||{name:'?',family:''}}
-var HUE=['#e2b23c','#2b7a94','#7a6bab','#85c1e6','#b3577a','#8a7a35'];
-function hue(f){var F=P.kids.map(function(k){return k.family}).filter(function(x,i,a){return a.indexOf(x)===i});return HUE[Math.max(0,F.indexOf(f))%HUE.length]}
-function stripe(e,names){var H=(names||[]).map(function(n){return hue(n.family)}).filter(function(h,i,a){return a.indexOf(h)===i}),w=100/H.length;if(H.length)e.style.setProperty('--c',H.length>1?'linear-gradient('+H.map(function(h,i){return h+' '+i*w+'% '+(i+1)*w+'%'}).join(',')+')':H[0])}
-function clock(g){return g.d?'All day':fmt(g.s,{hour:'numeric',minute:'2-digit'})}
-function card(g,names){var c=el('div','g'+(g.c?' x':'')+(g.p===1?' p':'')),b=el('div');stripe(c,names);var tt=el('time','',clock(g));if(g.e&&!g.d&&g.e-g.s<648e5)tt.append(el('div','s','to '+clock({s:g.e})));c.append(tt);(names||[]).forEach(function(n,i){b.append(el('span','k',(i?', ':'')+n.name),el('span','s',' '+n.family))});b.append(el('div','t',g.t));if(g.c)b.append(el('div','bad','Canceled'));
-if(g.w){var a=el('a','s',g.w);a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(g.w);a.target='_blank';a.rel='noopener';b.append(a)}c.append(b);return c}
-function opts(s,first,last){var v=s.value;s.textContent='';if(first)s.append(new Option(first,''));var G={};P.kids.forEach(function(k){if(s.id==='who'&&fam&&k.family!==fam)return;if(!G[k.family]){G[k.family]=document.createElement('optgroup');G[k.family].label=k.family;s.append(G[k.family])}G[k.family].append(new Option(k.name,k.id))});if(last)s.append(new Option(last,'+'));s.value=v;if(s.selectedIndex<0)s.selectedIndex=0}
-function dn(ms){var p={};new Intl.DateTimeFormat('en-US',{timeZone:Z,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value});return Date.UTC(p.year,p.month-1,p.day)/864e5}
-function span(a,b){var f=function(n,o){o.timeZone='UTC';return new Intl.DateTimeFormat('en-US',o).format(new Date(n*864e5))},A=f(a,{month:'short',day:'numeric'}),B=f(b,{month:'short',day:'numeric'});return a>=b?B:A+' to '+(A.slice(0,3)===B.slice(0,3)?f(b,{day:'numeric'}):B)}
-function days(box,list){var d='';list.forEach(function(g){var x=day(g.s);if(x!==d){d=x;box.append(el('h3','',x))}box.append(card(g,g.k.map(kid)))})}
-function groups(L,G){var t=dn(Date.now()),m=t-(t+3)%7,near=0;
-[['This week',0,4],['This weekend',5,6],['Next week',7,11],['Next weekend',12,13]].forEach(function(r){var a=Math.max(t,m+r[1]),b=m+r[2];if(t>b)return;var X=G.filter(function(g){var n=dn(g.s);return n>=a&&n<=b}),h=el('h2','gr',r[0]);h.append(el('span','s',span(a,b)));L.append(h);near+=X.length;if(X.length)days(L,X);else L.append(el('p','s none',show[0]&&show[1]&&show[2]?'Nothing scheduled':'No '+on(' or ')))});
-var R=G.filter(function(g){return dn(g.s)>m+13});if(!R.length)return;var D=el('details','lt');D.append(el('summary','','Later ('+R.length+')'));D.open=later===null?!near:later;D.ontoggle=function(){later=D.open};days(D,R);L.append(D)}
-function on(j){return[0,2,1].filter(function(k){return show[k]}).map(function(k){return WORD[k]+'s'}).join(j)}
-function kinds(){var B=$('kinds');B.textContent='';[[0,'Games'],[2,'Events'],[1,'Practices']].forEach(function(x){var b=el('button','',(show[x[0]]?'\u2713 ':'')+x[1]);b.setAttribute('aria-pressed',!!show[x[0]]);b.onclick=function(){show[x[0]]=show[x[0]]?0:1;if(!show[0]&&!show[1]&&!show[2])show[x[0]]=1;draw()};B.append(b)})}
-function chips(box,list,cur,pick){box.textContent='';list.forEach(function(f){var b=el('button','',f||'Everyone');if(f){var o=el('i','dot');o.style.setProperty('--c',hue(f));b.prepend(o)}b.setAttribute('aria-pressed',f===cur);b.onclick=function(){pick(f);draw()};box.append(b)})}
-function draw(){if(P.title){$('ttl').textContent=document.title=P.title}$('gate').hidden=true;$('tab').hidden=false;$('tab').textContent=adding?'Back':'+ Add';$('view').hidden=adding;$('add').hidden=!adding;
-var F=[''].concat(P.kids.map(function(k){return k.family}).filter(function(f,i,a){return a.indexOf(f)===i}));kinds();chips($('fams'),F,fam,function(f){fam=f;$('who').value=''});
-opts($('who'),'All kids');opts($('kid'),'Pick a kid','+ Add a kid');$('fl').textContent='';F.slice(1).forEach(function(f){$('fl').append(new Option(f))});$('nk').hidden=$('kid').value!=='+';
-var w=$('who').value,A=P.games.filter(function(g){return(!w||g.k.indexOf(w)>=0)&&(!fam||g.k.some(function(k){return kid(k).family===fam}))}),G=A.filter(function(g){return show[g.p]}),L=$('list');L.textContent='';
-if(!G.length&&A.length){var off=[0,2,1].map(function(k){return[k,A.filter(function(g){return g.p===k}).length]}).filter(function(x){return x[1]}),one=off.length===1&&off[0][1]===1;L.append(el('p','s','No '+on(' or ')+' coming up right now, but there '+(one?'is ':'are ')+off.map(function(x){return x[1]+' '+WORD[x[0]]+(x[1]===1?'':'s')}).join(' and ')+'.'));var sb=el('button','','Show '+off.map(function(x){return WORD[x[0]]+'s'}).join(' and '));sb.onclick=function(){off.forEach(function(x){show[x[0]]=1});draw()};L.append(sb)}else if(!G.length)L.append(el('p','s',P.kids.length?'Nothing coming up.':'Nothing here yet. Tap + Add to add a kid and their schedule.'));else groups(L,G);
-var H=$('have');H.textContent='';P.kids.forEach(function(k){var T=P.teams.filter(function(t){return t.kid===k.id}),O=P.ones.filter(function(o){return o.kid===k.id});H.append(el('h3','',k.name+' '+k.family));
-T.forEach(function(t){item(H,t.title,t.sub,t.status,!t.ok,'removeItem',['team',t.id],function(){edit('team',t)})});O.forEach(function(o){item(H,o.title,day(o.s)+(o.d?'':', '+clock(o)),'',false,'removeItem',['one',o.id],function(){edit('one',o)})});if(!T.length&&!O.length)item(H,'Nothing added yet','','',false,'removeKid',[k.id])});if(!P.kids.length)H.append(el('p','s','Nothing yet.'))}
-function item(H,a,b,c,bad,fn,args,change){var d=el('div','i'),i=el('div'),n=change?'Remove':'Remove kid',r=el('button','',n),z=el('div','bs');if(change){var g=el('button','','Edit');g.onclick=change;z.append(g)}z.append(r);i.append(el('div','',a));if(b)i.append(el('div','s',b));if(c)i.append(el('div',bad?'bad':'s',c));r.onclick=function(){if(r.textContent===n){r.textContent='Tap again';setTimeout(function(){r.textContent=n},4000)}else call(fn,args,function(p){P=p;if(ed)done();draw();say('Removed.')},'Removing...')};d.append(i,z);H.append(d)}
-function has(s,v){return[].some.call(s.options,function(o){return o.value===String(v)})}
-function edit(k,o){done();ed={k:k,id:o.id};say('');$('ed').hidden=false;$('et').textContent='Editing: '+o.title;$('mr').hidden=true;$('kid').value=o.kid;mode(k==='team');
-if(k==='team'){$('lk').hidden=true;$('pv').textContent='Save changes';if(has($('sport'),o.title)&&o.title!=='Other')$('sport').value=o.title;else{$('sport').value='Other';$('so').value=o.title;$('so').hidden=false}}
-else{$('ao').textContent='Save changes';$('what').value=o.title;$('where').value=o.w;var p={};new Intl.DateTimeFormat('en-US',{timeZone:Z,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:true}).formatToParts(new Date(o.s)).forEach(function(x){p[x.type]=x.value});var two=function(v){return('0'+ +v).slice(-2)};
-$('date').value=p.year+'-'+two(p.month)+'-'+two(p.day);$('ad').checked=!!o.d;if(!o.d){$('ts').value=hm(o.s);$('te').value=o.e?hm(o.e):''}$('ad').onchange()}scrollTo(0,0)}
-function done(){ed=null;$('ed').hidden=$('so').hidden=true;$('mr').hidden=$('lk').hidden=false;$('pv').textContent='Preview';$('ao').textContent='Add event';['kid','link','sport','so'].forEach(function(i){$(i).value=''});$('nk').hidden=true;wipe();stale()}
-$('cx').onclick=function(){done();say('')};
-function who(){var v=$('kid').value;if(!v||v==='+'){say('Pick a kid first.',true);scrollTo(0,0);return''}return v}
-function stale(){$('prev').textContent='';$('at').hidden=true}
-function mode(t){$('ft').hidden=!t;$('fo').hidden=t;$('mt').setAttribute('aria-pressed',t);$('mo').setAttribute('aria-pressed',!t)}
-$('mt').onclick=function(){mode(true)};$('mo').onclick=function(){mode(false)};$('tab').onclick=function(){if(ed)done();adding=!adding;say('');draw();scrollTo(0,0)};$('who').onchange=draw;$('kid').onchange=function(){stale();$('nk').hidden=this.value!=='+'};$('link').oninput=$('so').oninput=stale;$('sport').onchange=function(){stale();$('so').hidden=this.value!=='Other'};
-$('ks').onclick=function(){call('addKid',[$('kn').value,$('kf').value],function(r){P=r.page;$('kn').value=$('kf').value='';draw();$('kid').value=r.kid;$('nk').hidden=true;say('Saved.')},'Saving...')};
-function vals(){var k=who();if(!k)return null;var s=$('sport').value;if(s==='Other'){s=$('so').value.trim();s=s.charAt(0).toUpperCase()+s.slice(1)}if(!ed&&!$('link').value.trim()||!s){say('Paste the link and pick the sport.',true);scrollTo(0,0);return null}return[$('link').value,k,s]}
-$('pv').onclick=function(){stale();var v=vals();if(v&&ed)call('editTeam',[ed.id,v[1],v[2]],function(p){P=p;done();draw();say('Changes saved.');scrollTo(0,0)},'Saving...');else if(v)call('previewTeam',v,function(p){var d=$('prev');d.append(el('p','',p.app+(p.name?' · '+p.name:'')+': '+p.summary+'.'));if(!p.samples.length)d.append(el('p','s','If the season is not posted yet, add it anyway. Events will appear on their own.'));p.samples.forEach(function(g){d.append(el('div','s',day(g.s)),card(g))});$('at').hidden=false},'Reading the schedule...')};
-$('at').onclick=function(){var v=vals();if(v)call('addTeam',v,function(p){P=p;stale();$('link').value=$('sport').value=$('so').value='';$('so').hidden=true;draw();say('Added. Any schedule changes will show up on their own.');scrollTo(0,0)},'Adding...')};
-function hm(ms){return fmt(ms,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}
-function wipe(){['what','date','ts','te','where'].forEach(function(i){$(i).value=''});$('ad').checked=false;$('ad').onchange()}
-$('ad').onchange=function(){$('tw').hidden=$('ad').checked};
-function times(){var a=$('ts').value,b=$('te').value,m=0;if($('ad').checked)return{time:'',mins:0};if($('ts').validity.badInput||$('te').validity.badInput)return{err:'Finish the time, including AM or PM.'};if(!a)return{err:'Pick a start time, or check All day.'};if(b){m=(b.slice(0,2)-a.slice(0,2))*60+(b.slice(3)-a.slice(3));if(m<=0)return{err:'The end time has to be after the start. Check AM and PM.'};if(m>720)return{err:'That is more than 12 hours. Check AM and PM, or use All day.'}}return{time:a,mins:m}}
-$('ao').onclick=function(){var k=who();if(!k)return;var t=!$('what').value.trim()||!$('date').value?{err:'Enter what it is and the date.'}:times();if(t.err){say(t.err,true);scrollTo(0,0);return}call('addEvent',[{id:ed?ed.id:'',kid:k,what:$('what').value,date:$('date').value,time:t.time,mins:t.mins,where:$('where').value}],function(p){P=p;wipe();var was=ed;if(was)done();draw();say(was?'Changes saved.':'Event added.');scrollTo(0,0)},'Adding...')};
-function open(c){code=c;call('getPage',[],function(p){P=p;at=Date.now();store(c);draw()},'Loading...',function(){$('gate').hidden=false})}
-$('gate').onsubmit=function(e){e.preventDefault();open($('code').value)};
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&at&&!adding&&Date.now()-at>6e5)open(code)});
-if(store())open(store());else $('gate').hidden=false;
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Events</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#24566b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Family Events">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<!-- Raise both v= numbers whenever app.css or app.js changes, so phones do not mix old and new. -->
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<main id="main">
+  <div class="top"><h1 id="title">Family Events</h1><button id="screenButton" hidden>+ Add</button></div>
+  <div id="msg" role="status"></div>
+
+  <form id="gate" hidden>
+    <label for="code">Family passcode</label>
+    <input id="code" autocomplete="off" autocapitalize="none">
+    <button class="go">Open</button>
+  </form>
+
+  <section id="view" hidden>
+    <div class="switch" role="group" aria-label="View"><button id="showMonth">Month</button><button id="showList">List</button></div>
+    <button id="filterBar" aria-controls="filters"><span id="filterText"></span><b id="filterLabel">Filters</b></button>
+    <div id="filters" hidden>
+      <div class="row" id="kinds"></div>
+      <div class="row" id="families"></div>
+      <select id="who" aria-label="Show one kid"></select>
+    </div>
+    <div id="schedule"></div>
+  </section>
+
+  <section id="add" hidden>
+    <div id="editing" class="item" hidden><b id="editingTitle"></b><button id="cancelEdit">Cancel</button></div>
+    <label for="kid">Who is it for?</label>
+    <select id="kid"></select>
+    <div id="newKid" hidden>
+      <label for="kidNames">First name</label>
+      <input id="kidNames" placeholder="Several? Put commas between them" autocomplete="off">
+      <label for="kidFamily">Family</label>
+      <input id="kidFamily" list="familyNames" placeholder="Last name" autocomplete="off">
+      <datalist id="familyNames"></datalist>
+      <button class="go" id="saveKid">Save</button>
+    </div>
+    <div class="row" id="modes"><button id="modeTeam" aria-pressed="true">Team schedule</button><button id="modeEvent" aria-pressed="false">One event</button></div>
+
+    <div id="teamForm">
+      <div id="linkPart">
+        <label for="link">Calendar link from the team app</label>
+        <input id="link" placeholder="Paste it here" autocomplete="off">
+        <details id="help"><summary>Where do I find the link?</summary><div class="soft">
+        <p>These steps are for your phone. Once the link is copied, come back here and paste it in the box above.</p>
+        <p><b>SportsEngine</b></p>
+        <ol><li>Open the team, then tap <b>Schedule</b></li><li>Tap <b>Subscribe</b></li><li>Tap <b>Other Calendar</b>. That copies the link.</li></ol>
+        <p><b>GameChanger</b></p>
+        <ol><li>Open the team, then tap the <b>gear</b></li><li>Tap <b>Schedule Sync</b></li><li>Tap <b>Sync Schedule to Your Calendar</b>. This won&rsquo;t add anything to your calendar yet, it just opens the next screen.</li><li>Tap <b>Copy Calendar Link</b></li></ol>
+        <p><b>TeamSnap ONE</b></p>
+        <ol><li>Open the team, then tap <b>Schedule</b></li><li>Tap <b>Calendar Sync</b>, then <b>Sync other calendar</b></li><li>Open the email it sends you</li><li>Press and hold the link for this team, then copy it</li></ol>
+        <p><b>TeamSnap</b></p><p>The link is only on their website, not in the app.</p>
+        <ol><li>On the TeamSnap website, open the team, then <b>Schedule</b></li><li>Choose <b>Settings</b>, then <b>Sync Calendar / Export</b></li><li>Copy the link. If you&rsquo;re adding the team on your phone, text or email the link to yourself first.</li></ol>
+        <p><b>Another app</b></p><p>Look for Subscribe, Sync or iCal.</p>
+        </div></details>
+      </div>
+      <label for="sport">Sport</label>
+      <select id="sport"><option value="">Pick a sport</option><option>Baseball</option><option>Basketball</option><option>Cheer</option><option>Dance</option><option>Football</option><option>Golf</option><option>Gymnastics</option><option>Hockey</option><option>Lacrosse</option><option>Soccer</option><option>Softball</option><option>Swimming</option><option>Tennis</option><option>Track</option><option>Volleyball</option><option>Wrestling</option><option>Other</option></select>
+      <input id="otherSport" placeholder="Which sport or activity?" aria-label="Which sport or activity?" autocomplete="off" hidden>
+      <button class="go" id="previewTeam">Preview</button>
+      <div id="preview"></div>
+      <button class="go" id="addTeam" hidden>Add this schedule</button>
+    </div>
+
+    <div id="eventForm" hidden>
+      <label for="what">What is it?</label>
+      <input id="what" placeholder="Piano recital, school concert..." autocomplete="off">
+      <label for="date">Date</label>
+      <input id="date" type="date">
+      <label class="check"><input type="checkbox" id="allDay"> All day</label>
+      <div id="times" class="times">
+        <div><label for="start">Start time</label><input id="start" type="time"></div>
+        <div><label for="end">End time <span class="soft">(optional)</span></label><input id="end" type="time"></div>
+      </div>
+      <label for="where">Location</label>
+      <input id="where" placeholder="Name or address" autocomplete="off">
+      <button class="go" id="saveEvent">Add event</button>
+    </div>
+
+    <h2>Already added</h2>
+    <div id="added"></div>
+  </section>
+</main>
+<script src="app.js?v=3"></script>
+</body>
+</html>
