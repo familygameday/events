@@ -44,7 +44,7 @@ fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:[code].concat(args)})})
 function fmt(ms,o){o.timeZone=Z;return new Intl.DateTimeFormat('en-US',o).format(new Date(ms))}
 function day(ms){return fmt(ms,{weekday:'long',month:'long',day:'numeric'})}
 function kid(id){return P.kids.find(function(k){return k.id===id})||{name:'?',family:''}}
-var HUE=['#c2703d','#2b7a94','#7a6bab','#4d8a5f','#b3577a','#8a7a35'];
+var HUE=['#e2b23c','#2b7a94','#7a6bab','#85c1e6','#b3577a','#8a7a35'];
 function hue(f){var F=P.kids.map(function(k){return k.family}).filter(function(x,i,a){return a.indexOf(x)===i});return HUE[Math.max(0,F.indexOf(f))%HUE.length]}
 function stripe(e,names){var H=(names||[]).map(function(n){return hue(n.family)}).filter(function(h,i,a){return a.indexOf(h)===i}),w=100/H.length;if(H.length)e.style.setProperty('--c',H.length>1?'linear-gradient('+H.map(function(h,i){return h+' '+i*w+'% '+(i+1)*w+'%'}).join(',')+')':H[0])}
 function clock(g){return g.d?'All day':fmt(g.s,{hour:'numeric',minute:'2-digit'})}
