@@ -92,6 +92,7 @@ function setData(data) {
 function kid(id) { return state.data.kids.find(k => k.id === id) || { name: '?', family: '' }; }
 function families() { return [...new Set(state.data.kids.map(k => k.family))]; }
 function familyColor(family) { return FAMILY_COLORS[Math.max(0, families().indexOf(family)) % FAMILY_COLORS.length]; }
+function familyDot(family) { const dot = el('i', 'dot'); dot.style.setProperty('--c', familyColor(family)); return dot; }
 /** One color, or equal stripes when cousins from several families share the event. */
 function paint(e, kids) {
   const colors = [...new Set(kids.map(k => familyColor(k.family)))], part = 100 / colors.length;
@@ -189,7 +190,7 @@ function drawFilters() {
   $('families').replaceChildren(...[''].concat(families()).map(f => {
     const b = button(f || 'Everyone', () => { state.family = f; $('who').value = ''; draw(); }, 'family-' + f);
     b.setAttribute('aria-pressed', f === state.family);
-    if (f) { const dot = el('i', 'dot'); dot.style.setProperty('--c', familyColor(f)); b.prepend(dot); }
+    if (f) b.prepend(familyDot(f));
     return b;
   }));
 }
@@ -249,7 +250,13 @@ function drawMonths(box, days) {
   const weekStart = today - (today + 4) % 7, ending = month === now && monthStart(now + 1) - weekStart <= 14;
   drawMonth(box, days, month, today, nav, ending ? weekStart : 0);
   if (ending) drawMonth(box, days, month + 1, today, [], 0);
-  box.append(el('p', 'soft hint', 'Tap a day to see what is on. Each dot is one event, in the family color.'));
+  box.append(colorKey());
+}
+/** Which color is which family. Bigger screens always show the filters, which already say it. */
+function colorKey() {
+  const key = el('div', 'key');
+  key.append(...families().map(f => { const e = el('span', '', f); e.prepend(familyDot(f)); return e; }));
+  return key;
 }
 function drawMonth(box, days, month, today, nav, from) {
   const first = monthStart(month), end = monthStart(month + 1) - 1;
