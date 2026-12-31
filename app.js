@@ -15,7 +15,7 @@ const state = {
   adding: false, editing: null,
   layout: recall('fg-view') === 'list' ? 'list' : 'month',
   month: null, day: null, laterOpen: null,
-  family: '', shown: { 0: true, 1: false, 2: true }, filtersOpen: false
+  families: [], shown: { 0: true, 1: false, 2: true }, filtersOpen: false
 };
 
 /* ---------- Small helpers ---------- */
@@ -103,7 +103,7 @@ function paint(e, kids) {
 }
 function filtered() {
   const who = $('who').value;
-  return state.data.games.filter(g => (!who || g.k.includes(who)) && (!state.family || g.k.some(id => kid(id).family === state.family)));
+  return state.data.games.filter(g => (!who || g.k.includes(who)) && (!state.families.length || g.k.some(id => state.families.includes(kid(id).family))));
 }
 /** Day number -> events on that day, from today on. Something lasting several days is on each of them. */
 function byDay(games) {
@@ -150,17 +150,17 @@ function draw() {
   $('view').hidden = adding;
   $('add').hidden = !adding;
   $('main').classList.toggle('wide', !adding && state.layout === 'month');
-  fillKids($('who'), 'All kids', '', state.family);
+  fillKids($('who'), 'All kids', '', state.families);
   fillKids($('kid'), 'Pick a kid', '+ Add a kid');
   if (adding) drawAdded(); else { drawFilters(); drawSchedule(); }
   const again = id && $(id);
   if (again && again !== document.activeElement) again.focus({ preventScroll: true });
   if (again && !adding) scrollBy(0, again.getBoundingClientRect().top - before);
 }
-function fillKids(select, first, last, family) {
+function fillKids(select, first, last, only = []) {
   const value = select.value;
   select.replaceChildren(new Option(first, ''));
-  families().filter(f => !family || f === family).forEach(f => {
+  families().filter(f => !only.length || only.includes(f)).forEach(f => {
     const group = el('optgroup');
     group.label = f;
     state.data.kids.filter(k => k.family === f).forEach(k => group.append(new Option(k.name, k.id)));
@@ -170,11 +170,16 @@ function fillKids(select, first, last, family) {
   select.value = value;
   if (select.selectedIndex < 0) select.selectedIndex = 0;
 }
+/** Any mix of families can be on. Everyone, or turning them all on or all off, means no family filter. */
+function toggleFamily(f) {
+  const all = families(), on = all.filter(x => (x === f) !== state.families.includes(x));
+  state.families = !f || on.length === all.length ? [] : on;
+}
 function drawFilters() {
   $('showMonth').setAttribute('aria-pressed', state.layout === 'month');
   $('showList').setAttribute('aria-pressed', state.layout === 'list');
   const what = shownKinds(', '), who = $('who').value;
-  $('filterText').textContent = what[0].toUpperCase() + what.slice(1) + ' · ' + (who ? kid(who).name : state.family || 'Everyone');
+  $('filterText').textContent = what[0].toUpperCase() + what.slice(1) + ' · ' + (who ? kid(who).name : state.families.join(', ') || 'Everyone');
   $('filterLabel').textContent = state.filtersOpen ? 'Hide filters' : 'Filters';
   $('filterBar').setAttribute('aria-expanded', state.filtersOpen);
   $('filters').hidden = !state.filtersOpen;
@@ -188,8 +193,8 @@ function drawFilters() {
     return b;
   }));
   $('families').replaceChildren(...[''].concat(families()).map(f => {
-    const b = button(f || 'Everyone', () => { state.family = f; $('who').value = ''; draw(); }, 'family-' + f);
-    b.setAttribute('aria-pressed', f === state.family);
+    const b = button(f || 'Everyone', () => { toggleFamily(f); $('who').value = ''; draw(); }, 'family-' + f);
+    b.setAttribute('aria-pressed', f ? state.families.includes(f) : !state.families.length);
     if (f) b.prepend(familyDot(f));
     return b;
   }));
